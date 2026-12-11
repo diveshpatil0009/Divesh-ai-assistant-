@@ -1,0 +1,138 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --hud-accent: #22d3ee;
+  --hud-accent-strong: #06b6d4;
+  --hud-primary: #3b82f6;
+  --hud-glow: rgba(34, 211, 238, 0.18);
+  --hud-border: rgba(56, 189, 248, 0.2);
+}
+
+[data-hud-theme="cobalt"] {
+  --hud-accent: #60a5fa;
+  --hud-accent-strong: #3b82f6;
+  --hud-primary: #2563eb;
+  --hud-glow: rgba(59, 130, 246, 0.22);
+  --hud-border: rgba(96, 165, 250, 0.24);
+}
+
+[data-hud-theme="emerald"] {
+  --hud-accent: #34d399;
+  --hud-accent-strong: #10b981;
+  --hud-primary: #059669;
+  --hud-glow: rgba(52, 211, 153, 0.18);
+  --hud-border: rgba(52, 211, 153, 0.22);
+}
+
+[data-hud-theme="arctic"] {
+  --hud-accent: #e2e8f0;
+  --hud-accent-strong: #94a3b8;
+  --hud-primary: #64748b;
+  --hud-glow: rgba(226, 232, 240, 0.14);
+  --hud-border: rgba(148, 163, 184, 0.24);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #03060c;
+    color: #e2e8f0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    letter-spacing: 0.008em;
+    background-color: #03060c;
+    overflow-x: hidden;
+  }
+}
+
+.hud-glass {
+  background: linear-gradient(180deg, rgba(11, 20, 38, 0.82) 0%, rgba(6, 12, 24, 0.88) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--hud-border);
+}
+
+.hud-surface {
+  background: rgba(9, 17, 32, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.14);
+}
+
+.hud-grid-bg {
+  background-image:
+    radial-gradient(circle at 50% 0%, var(--hud-glow) 0%, transparent 55%),
+    linear-gradient(rgba(56, 189, 248, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 44px 44px, 44px 44px;
+}
+
+@keyframes hud-scan {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(420%);
+    opacity: 0;
+  }
+}
+
+.animate-hud-scan {
+  animation: hud-scan 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Custom thin futuristic scrollbars */
+.cadence-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.cadence-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.cadence-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(56, 189, 248, 0.22);
+  border-radius: 9999px;
+}
+
+.cadence-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(56, 189, 248, 0.4);
+}
+
+.high-contrast-mode {
+  --hud-border: rgba(56, 189, 248, 0.45);
+}
+
+.reduced-motion-mode *,
+.reduced-motion-mode *::before,
+.reduced-motion-mode *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

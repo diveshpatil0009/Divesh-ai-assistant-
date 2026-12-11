@@ -1,0 +1,6 @@
+{
+  "name": "Cadence",
+  "description": "Real-time AI voice chatbot for low-latency, natural spoken conversation with live transcription and customizable voices.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
